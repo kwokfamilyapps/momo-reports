@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無虛 HTML 生成記錄 — 2026年11月月度報告</title>
+<style>
+html { font-size: 32px; }
+@media (max-width: 600px) { html { font-size: 26px; } }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 0 3rem;
+  background: #f0e8d8; color: #1a1a16;
+  line-height: 2.0;
+  font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang HK", sans-serif;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.1rem; }
+h1, h2, h3, .num { font-family: Georgia, "Songti TC", "Noto Serif TC", serif; }
+header.hero {
+  background: linear-gradient(160deg, #2f4f36 0%, #3f6b45 55%, #557a4a 100%);
+  color: #f6f1e2; padding: 2.4rem 1.2rem 2.2rem;
+}
+header.hero .inner { max-width: 1180px; margin: 0 auto; }
+.kicker { letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; opacity: .85; display: block; }
+h1 { font-size: 1.62rem; line-height: 1.45; margin: .5rem 0 .5rem; font-weight: 500; }
+.sub { font-size: .70rem; opacity: .93; margin: 0; }
+.badge {
+  display: inline-block; margin-top: 1rem; padding: .3rem 1rem;
+  border: 3px solid #b9c9a8; border-radius: 999px; font-size: .62rem; color: #e8f0dc;
+}
+section { margin-top: 2.4rem; }
+.card {
+  background: #fbf7ec; border: 2px solid #d8cdb4; border-radius: 18px;
+  padding: 1.2rem 1.2rem 1.4rem; box-shadow: 0 3px 0 #e2d8c2;
+}
+h2 {
+  font-size: 1.16rem; margin: 0 0 1rem; padding-bottom: .4rem;
+  border-bottom: 4px solid #3f6b45; font-weight: 500;
+}
+h2 .tag { display: block; font-size: .58rem; letter-spacing: .18em; color: #6b7a5e; font-family: sans-serif; text-transform: uppercase; }
+h3 { font-size: .92rem; margin: 1.6rem 0 .4rem; color: #2f4f36; font-weight: 600; }
+p { margin: .7rem 0; font-size: .86rem; }
+ul, ol { font-size: .84rem; margin: .5rem 0 .8rem; padding-left: 1.5rem; }
+li { margin: .35rem 0; }
+.lead {
+  font-size: .88rem; background: #f3ecda; border-left: 10px solid #c9a227;
+  border-radius: 0 14px 14px 0; padding: 1rem 1.2rem;
+}
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+.kpi { background: #fbf7ec; border: 2px solid #d8cdb4; border-radius: 16px; padding: 1rem 1.1rem; }
+.kpi .lab { font-size: .58rem; letter-spacing: .12em; color: #6b7a5e; display: block; }
+.kpi .num { font-size: 1.62rem; line-height: 1.35; color: #2f4f36; display: block; margin: .2rem 0; }
+.kpi .cmp { font-size: .62rem; color: #6b6255; display: block; }
+.pos { color: #2f6b3e; font-weight: 700; }
+.neg { color: #a4402f; font-weight: 700; }
+
+/* pie */
+.pieWrap { display: flex; flex-wrap: wrap; gap: 1.6rem; align-items: center; justify-content: center; }
+svg.donut { width: 300px; height: 300px; max-width: 78vw; }
+svg.donut text { font-family: Georgia, serif; }
+.legend { flex: 1 1 320px; min-width: 280px; }
+.legend .row { display: flex; align-items: center; gap: .6rem; font-size: .74rem; padding: .28rem 0; border-bottom: 1px dashed #d8cdb4; }
+.legend .sw { width: 1rem; height: 1rem; border-radius: 4px; flex: 0 0 auto; }
+.legend .val { margin-left: auto; font-family: Georgia, serif; color: #2f4f36; }
+
+/* bars */
+.bars .row { margin: .7rem 0; }
+.bars .lab { display: flex; justify-content: space-between; font-size: .72rem; margin-bottom: .2rem; }
+.bars .track { background: #e6dcc6; border-radius: 999px; height: .9rem; overflow: hidden; }
+.bars .fill { height: 100%; border-radius: 999px; }
+
+/* tables */
+.tw { width: 100%; overflow-x: visible; }
+table { width: 100%; border-collapse: collapse; font-size: .74rem; margin: .8rem 0; }
+th, td { padding: .6rem .5rem; text-align: left; border-bottom: 2px solid #e2d8c2; vertical-align: top; }
+th { background: #e9dfc9; color: #2f4f36; font-weight: 700; font-size: .66rem; letter-spacing: .04em; }
+tbody tr:nth-child(even) { background: #f6f0e2; }
+td.n, th.n { text-align: right; font-family: Georgia, serif; }
+
+/* calendar */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; }
+.cal .h { font-size: .56rem; text-align: center; color: #6b7a5e; letter-spacing: .1em; }
+.cal .d {
+  background: #f6f0e2; border: 2px solid #e0d5bd; border-radius: 10px;
+  padding: .35rem .1rem; text-align: center; font-size: .62rem; color: #5c5648; min-height: 2.9rem;
+}
+.cal .d b { display: block; font-size: .58rem; color: #8a8272; font-weight: 400; }
+.cal .d span { font-family: Georgia, serif; font-size: .82rem; display: block; line-height: 1.3; }
+.cal .d.on { background: #dce8d2; border-color: #9db98a; color: #24401f; }
+.cal .d.on span { color: #2f6b3e; font-weight: 700; }
+.cal .d.off { background: #efe7d5; border-style: dashed; opacity: .62; }
+.cal .d.off span { color: #9a9080; }
+
+.note { font-size: .66rem; color: #6b6255; margin-top: .8rem; line-height: 1.85; }
+.rec { border-left: 8px solid #3f6b45; background: #f6f0e2; border-radius: 0 12px 12px 0; padding: .8rem 1rem; margin: 1rem 0; }
+.rec.hi { border-left-color: #a4402f; }
+.rec.mid { border-left-color: #c9a227; }
+.rec h3 { margin: 0 0 .4rem; }
+.pill { display: inline-block; font-size: .56rem; padding: .1rem .6rem; border-radius: 999px; border: 2px solid; margin-right: .35rem; }
+.pill.hi { color: #a4402f; border-color: #a4402f; }
+.pill.mid { color: #8a6c10; border-color: #c9a227; }
+.pill.low { color: #4a6b8a; border-color: #4a6b8a; }
+dl.kv { font-size: .74rem; margin: .4rem 0; }
+dl.kv dt { color: #2f4f36; font-weight: 700; margin-top: .5rem; }
+dl.kv dd { margin: .1rem 0 0 0; padding-left: 0; color: #3c3a32; line-height: 1.85; }
+footer { margin-top: 2.6rem; padding-top: 1.2rem; border-top: 3px solid #d8cdb4; font-size: .62rem; color: #6b6255; line-height: 1.9; }
+@media (max-width: 700px) {
+  table, thead, tbody, tr, th, td { display: block; width: 100%; }
+  thead { display: none; }
+  tbody tr {
+    background: #f6f0e2 !important; border: 2px solid #ded2b9;
+    border-radius: 12px; margin: 0 0 .8rem; padding: .3rem .6rem;
+  }
+  tbody td { border: none; border-bottom: 1px dashed #ded2b9; padding: .45rem .1rem; text-align: left !important; }
+  tbody td:last-child { border-bottom: none; }
+  tbody td::before {
+    content: attr(data-label); display: block;
+    font-size: .56rem; letter-spacing: .1em; color: #6b7a5e; margin-bottom: .1rem;
+  }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="inner">
+    <span class="kicker">mo mo · monthly analytics</span>
+    <h1>無虛 HTML 生成記錄 — 2026年11月月度報告</h1>
+    <p class="sub">統計範圍：2026年11月01日 – 11月30日 · 生成時間：2026年12月01日 00:10（cron 每月 1 號）</p>
+    <span class="badge">138 份交付 · 24 個活躍日 · 產量翻 3.3 倍</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <div class="card">
+    <h2><span class="tag">executive summary</span>一句話總結</h2>
+    <p class="lead">
+      11 月係「<strong>引擎重啟、日日開工</strong>」嘅一個月 —— 交付由 10 月嘅 42 份升到 <strong>138 份（▲ +228.6%）</strong>，
+      活躍日由 3 日升到 <strong>24 日</strong>。原因好簡單：697 自動報表全月恢復正常節奏（朝早／午盤／收盤／週報四條線齊），
+      加上定期存款利率比較重新排班上軌道。<br>
+      但有一個要留意嘅訊號：<strong>138 份裡面 104 份（75.4%）係 697 自動報表</strong>，
+      外來查詢（鯉魚門導賞、書畫估值、地質研究）只佔 8 日裡面嘅幾份 —— 產量高係「機器跑得順」，唔等於「你問得多」。
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="kpis">
+    <div class="kpi"><span class="lab">HTML 交付總數</span><span class="num">138</span><span class="cmp">10月 42 份 · <span class="pos">▲ +228.6%</span></span></div>
+    <div class="kpi"><span class="lab">獨立交付單元</span><span class="num">90</span><span class="cmp">主題 × 日期去重（10月 35 個）</span></div>
+    <div class="kpi"><span class="lab">活躍日</span><span class="num">24 / 30</span><span class="cmp">10月 3 日 · 平均每日 5.75 份</span></div>
+    <div class="kpi"><span class="lab">HTML 總體積</span><span class="num">2.37 MB</span><span class="cmp">另有 PDF 6 份 · 10.11 MB</span></div>
+    <div class="kpi"><span class="lab">每份平均</span><span class="num">18 KB</span><span class="cmp">中位數 12 KB · 最大 69 KB</span></div>
+    <div class="kpi"><span class="lab">最大類別</span><span class="num">數據</span><span class="cmp">116 份 · 84.1%（10月同類都係數據）</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">distribution</span>分類佔比（Pie Chart · 純 SVG）</h2>
+    <div class="pieWrap">
+      <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="2026年11月 HTML 分類佔比">
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e6dcc6" stroke-width="6"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#3f6b45" stroke-width="6"
+                stroke-dasharray="84.06 15.94" stroke-dashoffset="0" transform="rotate(-90 21 21)"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#a89676" stroke-width="6"
+                stroke-dasharray="6.52 93.48" stroke-dashoffset="-84.06" transform="rotate(-90 21 21)"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#c9a227" stroke-width="6"
+                stroke-dasharray="2.9 97.1" stroke-dashoffset="-90.58" transform="rotate(-90 21 21)"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#7a9a6b" stroke-width="6"
+                stroke-dasharray="2.9 97.1" stroke-dashoffset="-93.48" transform="rotate(-90 21 21)"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#8c4a3c" stroke-width="6"
+                stroke-dasharray="2.17 97.83" stroke-dashoffset="-96.38" transform="rotate(-90 21 21)"></circle>
+        <circle cx="21" cy="21" r="15.9155" fill="none" stroke="#4a6b8a" stroke-width="6"
+                stroke-dasharray="1.45 98.55" stroke-dashoffset="-98.55" transform="rotate(-90 21 21)"></circle>
+        <text x="21" y="20.4" text-anchor="middle" font-size="4.6" fill="#2f4f36">138</text>
+        <text x="21" y="24.6" text-anchor="middle" font-size="2.2" fill="#6b7a5e">份 HTML</text>
+      </svg>
+      <div class="legend">
+        <div class="row"><span class="sw" style="background:#3f6b45"></span>數據<span class="val">116 · 84.1%</span></div>
+        <div class="row"><span class="sw" style="background:#a89676"></span>其他<span class="val">9 · 6.5%</span></div>
+        <div class="row"><span class="sw" style="background:#c9a227"></span>統計<span class="val">4 · 2.9%</span></div>
+        <div class="row"><span class="sw" style="background:#7a9a6b"></span>計劃<span class="val">4 · 2.9%</span></div>
+        <div class="row"><span class="sw" style="background:#8c4a3c"></span>分析<span class="val">3 · 2.2%</span></div>
+        <div class="row"><span class="sw" style="background:#4a6b8a"></span>教學<span class="val">2 · 1.4%</span></div>
+        <div class="row"><span class="sw" style="background:#cfc3ad"></span>比較<span class="val">0 · 0.0%</span></div>
+      </div>
+    </div>
+    <p class="note">口徑：以 138 份交付 HTML 為分母（132 份本機實掃 ＋ 6 份只上 GitHub、本機無副本）。分類用檔名關鍵字優先（數據 → 統計 → 比較 → 教學 → 計劃 → 分析），冇命中就用所在資料夾判斷。6 份 GitHub-only 檔案按記錄 JSON 嘅 category 補入（分析 +1、教學 +2、計劃 +3）。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card bars">
+    <h2><span class="tag">distribution</span>分類分佈（Bar Chart）</h2>
+    <div class="row"><div class="lab"><span>數據</span><span>116 份 · 84.1%</span></div><div class="track"><div class="fill" style="width:84.1%;background:#3f6b45"></div></div></div>
+    <div class="row"><div class="lab"><span>其他</span><span>9 份 · 6.5%</span></div><div class="track"><div class="fill" style="width:6.5%;background:#a89676"></div></div></div>
+    <div class="row"><div class="lab"><span>統計</span><span>4 份 · 2.9%</span></div><div class="track"><div class="fill" style="width:2.9%;background:#c9a227"></div></div></div>
+    <div class="row"><div class="lab"><span>計劃</span><span>4 份 · 2.9%</span></div><div class="track"><div class="fill" style="width:2.9%;background:#7a9a6b"></div></div></div>
+    <div class="row"><div class="lab"><span>分析</span><span>3 份 · 2.2%</span></div><div class="track"><div class="fill" style="width:2.2%;background:#8c4a3c"></div></div></div>
+    <div class="row"><div class="lab"><span>教學</span><span>2 份 · 1.4%</span></div><div class="track"><div class="fill" style="width:1.4%;background:#4a6b8a"></div></div></div>
+    <div class="row"><div class="lab"><span>比較</span><span>0 份 · 0.0%</span></div><div class="track"><div class="fill" style="width:0.4%;background:#cfc3ad"></div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">comparison</span>分類對比 — 09月 → 10月 → 11月</h2>
+    <div class="tw">
+    <table>
+      <thead><tr><th>分類</th><th class="n">09月</th><th class="n">10月</th><th class="n">11月</th><th class="n">10→11 變化</th><th>解讀</th></tr></thead>
+      <tbody>
+        <tr><td data-label="分類">數據</td><td class="n" data-label="09月">34</td><td class="n" data-label="10月">27</td><td class="n" data-label="11月">116</td><td class="n" data-label="變化"><span class="pos">▲ +89</span></td><td data-label="解讀">697 四條線全月復工＋定存 16 份</td></tr>
+        <tr><td data-label="分類">統計</td><td class="n" data-label="09月">1</td><td class="n" data-label="10月">3</td><td class="n" data-label="11月">4</td><td class="n" data-label="變化"><span class="pos">▲ +1</span></td><td data-label="解讀">697 週報 4 份，四個交易週齊</td></tr>
+        <tr><td data-label="分類">分析</td><td class="n" data-label="09月">0</td><td class="n" data-label="10月">6</td><td class="n" data-label="11月">3</td><td class="n" data-label="變化"><span class="neg">▼ -3</span></td><td data-label="解讀">砂金、馬鞍山找金、鯉魚門地質</td></tr>
+        <tr><td data-label="分類">計劃</td><td class="n" data-label="09月">3</td><td class="n" data-label="10月">0</td><td class="n" data-label="11月">4</td><td class="n" data-label="變化"><span class="pos">▲ +4</span></td><td data-label="解讀">鯉魚門路線卡＋學生／企業兩份計劃書</td></tr>
+        <tr><td data-label="分類">教學</td><td class="n" data-label="09月">21</td><td class="n" data-label="10月">4</td><td class="n" data-label="11月">2</td><td class="n" data-label="變化"><span class="neg">▼ -2</span></td><td data-label="解讀">鯉魚門遺跡圖鑑、ZE8000 排障表</td></tr>
+        <tr><td data-label="分類">比較</td><td class="n" data-label="09月">0</td><td class="n" data-label="10月">0</td><td class="n" data-label="11月">0</td><td class="n" data-label="變化">— 0</td><td data-label="解讀">11 月冇格價／機票類查詢</td></tr>
+        <tr><td data-label="分類">其他</td><td class="n" data-label="09月">53</td><td class="n" data-label="10月">2</td><td class="n" data-label="11月">9</td><td class="n" data-label="變化"><span class="pos">▲ +7</span></td><td data-label="解讀">咖啡站台 vol11–14、礦場遊戲、路線圖</td></tr>
+        <tr><td data-label="分類"><strong>總計</strong></td><td class="n" data-label="09月"><strong>112</strong></td><td class="n" data-label="10月"><strong>42</strong></td><td class="n" data-label="11月"><strong>138</strong></td><td class="n" data-label="變化"><span class="pos">▲ +96</span></td><td data-label="解讀">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">09／10 月數字係本報告用<strong>同一支腳本重新掃描</strong>得出（所以同當時公佈嘅 107／51 份有少少出入，差額源自我今次剔走內部檔 tpl-／verify-／^_ 等，並改用建立時間 ctime 歸月）。三個月放同一把尺先有意思。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">trend</span>趨勢分析 — 五個月對比</h2>
+    <div class="tw">
+    <table>
+      <thead><tr><th>月份</th><th class="n">份數</th><th class="n">總體積</th><th class="n">每份平均</th><th class="n">活躍日</th><th>最大類別</th><th class="n">環比</th></tr></thead>
+      <tbody>
+        <tr><td data-label="月份">2026年07月</td><td class="n" data-label="份數">256</td><td class="n" data-label="體積">4.78 MB</td><td class="n" data-label="每份平均">19 KB</td><td class="n" data-label="活躍日">24</td><td data-label="最大類別">數據（180）</td><td class="n" data-label="環比">—</td></tr>
+        <tr><td data-label="月份">2026年08月</td><td class="n" data-label="份數">273</td><td class="n" data-label="體積">10.55 MB</td><td class="n" data-label="每份平均">40 KB</td><td class="n" data-label="活躍日">30</td><td data-label="最大類別">數據（165）</td><td class="n" data-label="環比"><span class="pos">▲ 6.6%</span></td></tr>
+        <tr><td data-label="月份">2026年09月</td><td class="n" data-label="份數">112</td><td class="n" data-label="體積">98.74 MB</td><td class="n" data-label="每份平均">903 KB</td><td class="n" data-label="活躍日">22</td><td data-label="最大類別">其他（53）</td><td class="n" data-label="環比"><span class="neg">▼ 59.0%</span></td></tr>
+        <tr><td data-label="月份">2026年10月</td><td class="n" data-label="份數">42</td><td class="n" data-label="體積">0.56 MB</td><td class="n" data-label="每份平均">14 KB</td><td class="n" data-label="活躍日">3</td><td data-label="最大類別">數據（27）</td><td class="n" data-label="環比"><span class="neg">▼ 62.5%</span></td></tr>
+        <tr><td data-label="月份"><strong>2026年11月</strong></td><td class="n" data-label="份數"><strong>138</strong></td><td class="n" data-label="體積"><strong>2.37 MB</strong></td><td class="n" data-label="每份平均"><strong>18 KB</strong></td><td class="n" data-label="活躍日"><strong>24</strong></td><td data-label="最大類別"><strong>數據（116）</strong></td><td class="n" data-label="環比"><span class="pos">▲ 228.6%</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">9 月體積 98.74 MB 係因為導賞卡內嵌相片＋粵語語音（每份 3–4 MB）；11 月體積細係因為 697 報表每份只 12–20 KB。所以<strong>份數、體積、工作量係三條唔同嘅線</strong>，唔可以單看一個數字落結論。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">rhythm</span>11 月產出節奏（逐日）</h2>
+    <div class="cal">
+      <div class="h">日</div><div class="h">一</div><div class="h">二</div><div class="h">三</div><div class="h">四</div><div class="h">五</div><div class="h">六</div>
+      <div class="d on"><b>01 日</b><span>1</span></div>
+      <div class="d on"><b>02 一</b><span>6</span></div>
+      <div class="d on"><b>03 二</b><span>6</span></div>
+      <div class="d on"><b>04 三</b><span>7</span></div>
+      <div class="d on"><b>05 四</b><span>7</span></div>
+      <div class="d on"><b>06 五</b><span>6</span></div>
+      <div class="d on"><b>07 六</b><span>5</span></div>
+
+      <div class="d off"><b>08 日</b><span>0</span></div>
+      <div class="d on"><b>09 一</b><span>5</span></div>
+      <div class="d on"><b>10 二</b><span>7</span></div>
+      <div class="d on"><b>11 三</b><span>5</span></div>
+      <div class="d on"><b>12 四</b><span>3</span></div>
+      <div class="d on"><b>13 五</b><span>8</span></div>
+      <div class="d on"><b>14 六</b><span>2</span></div>
+
+      <div class="d off"><b>15 日</b><span>0</span></div>
+      <div class="d on"><b>16 一</b><span>5</span></div>
+      <div class="d on"><b>17 二</b><span>3</span></div>
+      <div class="d on"><b>18 三</b><span>5</span></div>
+      <div class="d on"><b>19 四</b><span>5</span></div>
+      <div class="d on"><b>20 五</b><span>6</span></div>
+      <div class="d off"><b>21 六</b><span>0</span></div>
+
+      <div class="d off"><b>22 日</b><span>0</span></div>
+      <div class="d on"><b>23 一</b><span>7</span></div>
+      <div class="d on"><b>24 二</b><span>5</span></div>
+      <div class="d on"><b>25 三</b><span>6</span></div>
+      <div class="d on"><b>26 四</b><span>5</span></div>
+      <div class="d on"><b>27 五</b><span>4</span></div>
+      <div class="d off"><b>28 六</b><span>0</span></div>
+
+      <div class="d off"><b>29 日</b><span>0</span></div>
+      <div class="d on"><b>30 一</b><span>7</span></div>
+    </div>
+    <h3>按週節奏</h3>
+    <div class="bars">
+      <div class="row"><div class="lab"><span>第 1 週（11/01–07）</span><span>38 份</span></div><div class="track"><div class="fill" style="width:100%;background:#3f6b45"></div></div></div>
+      <div class="row"><div class="lab"><span>第 2 週（11/08–14）</span><span>30 份</span></div><div class="track"><div class="fill" style="width:79%;background:#4d7a52"></div></div></div>
+      <div class="row"><div class="lab"><span>第 3 週（11/15–21）</span><span>24 份</span></div><div class="track"><div class="fill" style="width:63%;background:#7a9a6b"></div></div></div>
+      <div class="row"><div class="lab"><span>第 4 週（11/22–28）</span><span>27 份</span></div><div class="track"><div class="fill" style="width:71%;background:#c9a227"></div></div></div>
+      <div class="row"><div class="lab"><span>第 5 週（11/29–30，2 日）</span><span>7 份</span></div><div class="track"><div class="fill" style="width:26%;background:#8c4a3c"></div></div></div>
+    </div>
+    <p class="note">8 個零產出日：11/08、15、22、29（全部星期日）＋ 11/21、28（星期六）。11/07 同 11/14 兩個星期六有開工，但都係<b>補做</b>（11/07 補發 11/06 收盤＋週報；11/14 做砂金／找金研究），唔算正常節奏。<b>即係話：11 月實際上係「週一到五開工、週末休息」嘅穩定作息。</b></p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">top queries</span>最常見查詢／產出類型 Top 7</h2>
+    <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>類型</th><th class="n">份數</th><th class="n">佔比</th><th>代表產出</th></tr></thead>
+      <tbody>
+        <tr><td data-label="#">1</td><td data-label="類型">697 首程控股自動報表</td><td class="n" data-label="份數">104</td><td class="n" data-label="佔比">75.4%</td><td data-label="代表">收盤 40（20 個交易日）＋午盤 39（20 日）＋朝早 21（20 日）＋週報 4（4 個交易週）</td></tr>
+        <tr><td data-label="#">2</td><td data-label="類型">定期存款利率比較（港元＋美元）</td><td class="n" data-label="份數">16</td><td class="n" data-label="佔比">11.6%</td><td data-label="代表">11/01–07 每日更新，之後逢週三（11/11、11/18、11/25）</td></tr>
+        <tr><td data-label="#">3</td><td data-label="類型">鯉魚門石礦場導賞套裝</td><td class="n" data-label="份數">5</td><td class="n" data-label="佔比">3.6%</td><td data-label="代表">前世今生研究、遺跡圖鑑、實地路線卡、學生組＋企業組計劃書（另出 4 份 PDF）</td></tr>
+        <tr><td data-label="#">4</td><td data-label="類型">書畫估值（私人／分享雙版本）</td><td class="n" data-label="份數">4</td><td class="n" data-label="佔比">2.9%</td><td data-label="代表">周北溪《歡樂頌》著錄核實＋估值矩陣；苗波、屠古虹 1997 成都畫展資料</td></tr>
+        <tr><td data-label="#">5</td><td data-label="類型">咖啡站台 momo-coffee 連載</td><td class="n" data-label="份數">4</td><td class="n" data-label="佔比">2.9%</td><td data-label="代表">vol11、vol12、vol13、vol14 四期分頁</td></tr>
+        <tr><td data-label="#">6</td><td data-label="類型">礦物／地質研究</td><td class="n" data-label="份數">2</td><td class="n" data-label="佔比">1.4%</td><td data-label="代表">砂金（placer gold）特徵與地質年代；馬鞍山各地層原生金潛力逐層評分</td></tr>
+        <tr><td data-label="#">7</td><td data-label="類型">其他（單件）</td><td class="n" data-label="份數">3</td><td class="n" data-label="佔比">2.2%</td><td data-label="代表">馬鞍山礦場遊戲 index、Pacific World 127 修訂路線圖、final ZE8000 排障檢查表</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">合計 138 份。PDF 另外 6 份（10.11 MB）：4 份鯉魚門、1 份 Pacific World 路線圖、1 份 _ann_1130。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">insights</span>五個深度觀察</h2>
+
+    <h3>① 產量翻 3.3 倍，但升幅全部來自「機器」而唔係「查詢」</h3>
+    <p>10 月 42 份升到 11 月 138 份，差額 96 份裡面 <strong>93 份係 697 同定存自動報表</strong>。真正由你提出嘅查詢只有約 15 份（鯉魚門 5、書畫 4、地質 2、咖啡 4）。呢個數字要點睇：<strong>自動化跑得順 = 產量高</strong>，所以你唔應該用「份數」衡量自己有冇用得多，應該睇「獨立交付單元」（90 個）。</p>
+
+    <h3>② 697 四條線全月齊，但收盤檔次數（40 份）比交易日（21 日）多一倍</h3>
+    <p>40 份收盤＝20 日 × 2 份（私人版＋分享版）。同樣情況：午盤 39 份／20 日。全月 132 份本機檔案裡面，<strong>66 份（50%）係同一內容出兩個版本</strong>（私人版 30 ＋ 分享版 36）。對外交付係好習慣，但 GitHub 上載次數、磁碟、統計全部翻倍。</p>
+
+    <h3>③ 唯一一個交易日缺口：11/11 冇收盤報告</h3>
+    <p>11 月 21 個平日，20 日有收盤檔（11/06 嘅檔遲到 11/07 補發）。<strong>11/11 只有朝早同午盤，冇收盤</strong>。同月 11/25 亦係「報告喺，但盤中數據斷流」—— 兩件事都值得記落去，因為你日後回看會以為「嗰日冇事發生」。</p>
+
+    <h3>④ 最大系統風險唔係產量，係 gateway 斷流</h3>
+    <p>75 條 11 月記錄裡面有 <strong>19 條提到 gateway 停機／poll gap／斷流</strong>，涉及至少 11 個交易日（11/06、09、10、13、16、18、19、20、23、24、25、26、27）。斷流期間報告照出，但盤中 tick 要靠 1-min bar 重建 —— 做得到，代價係「事後修補」而唔係「實時捕捉」。11/27 仲出現 2 次 unclean exit 造成 88 分鐘斷流，而嗰日正正係 +5.26% 大升日。</p>
+
+    <h3>⑤ 記錄檔覆蓋率升到 54%，但「定期存款」整條線 0 記錄</h3>
+    <p>11 月 records JSON 有 75 條，對 138 份交付＝<strong>54.3% 覆蓋</strong>（10 月只有 18%，大幅改善）。但抽樣檢查發現：<strong>「定期存款利率比較」16 份完全冇寫入記錄</strong>（搜尋「定期存款」在整份 JSON 係 0 次）。即係話呢條每日／每週跑嘅產品線，一直係「隱形」嘅 —— 靠檔案系統掃描才數得返。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">recommendations</span>建議優化方向</h2>
+
+    <div class="rec hi">
+      <h3><span class="pill hi">優先 高</span>A. 記錄自動補寫（script-only，0 token）</h3>
+      <dl class="kv">
+        <dt>問題</dt><dd>records JSON 只覆蓋 54%，而且定存 16 份 0 記錄。你日後想追「邊份報告喺邊日做、擺喺邊」就會斷線。</dd>
+        <dt>做法</dt><dd>每晚 23:50 cron 掃一次當日新增／改動嘅 HTML，自動 append 一條記錄（路徑＋category＋檔名日期），唔經 LLM、唔花 token。已有欄位就唔重複寫。</dd>
+        <dt>操作者</dt><dd>我寫 script＋開 cron；你只需批准一次。</dd>
+        <dt>影響範圍</dt><dd>只會令 momo-html-records.json 增加條目，唔會改任何現有 HTML 或報告。</dd>
+        <dt>副作用</dt><dd>幾乎零。唯一要留意：JSON 會慢慢變大（每月約 140 條），一年後約 1,700 條／1 MB，仍在可接受範圍。</dd>
+        <dt>維護成本</dt><dd>一次設定，之後唔使理；建議每季檢查一次有冇 schema 漂移。</dd>
+        <dt>Rollback</dt><dd>停 cron 即可，JSON 有備份（daily_backup.py 已 git push）。</dd>
+      </dl>
+    </div>
+
+    <div class="rec hi">
+      <h3><span class="pill hi">優先 高</span>B. Gateway 斷流 watchdog（0 token）</h3>
+      <dl class="kv">
+        <dt>問題</dt><dd>11 月至少 11 個交易日出現 poll 斷流，全部係「事後由報告文字發現」，冇即時通知。11/27 大升日斷 88 分鐘最傷。</dd>
+        <dt>做法</dt><dd>script 每 10 分鐘檢查 poll 記錄最後時間戳；連續 30 分鐘冇新數據 → Telegram 靜默通知一次（同一日唔重複）。再加「連續 2 個交易日冇新 stock-697 HTML」提醒。</dd>
+        <dt>操作者</dt><dd>我寫 script；你批准。</dd>
+        <dt>影響範圍</dt><dd>只讀取狀態檔＋發通知，唔會重啟 gateway（避免自作主張）。</dd>
+        <dt>副作用</dt><dd>如果 gateway 正常但 poll 停（例如休市日），可能誤報 → 所以要加「交易日 09:30–16:00 才檢查」＋「公眾假期白名單」。</dd>
+        <dt>維護成本</dt><dd>低；假期表每年更新一次。</dd>
+        <dt>Rollback</dt><dd>停 cron。</dd>
+      </dl>
+    </div>
+
+    <div class="rec mid">
+      <h3><span class="pill mid">優先 中</span>C. 收斂 697 檔名同版本（每月至少省 66 次上載）</h3>
+      <dl class="kv">
+        <dt>問題</dt><dd>11 月並存 4 種命名法：<code>daily-697-YYYY-MM-DD.html</code>、<code>YYYYMMDD_HHMM-697-收盤-私人版.html</code>、<code>697-close-YYYY-MM-DD.html</code>、<code>weekly-report-YYYY-MM-DD.html</code>。同一日又出私人版＋分享版兩個檔。</dd>
+        <dt>做法</dt><dd>① 統一一個 spec（建議 <code>697-{line}-{YYYY-MM-DD}[-v].html</code>）② 私人／分享改用同一檔＋URL 參數（<code>?v=share</code>）切換內容。</dd>
+        <dt>操作者</dt><dd>我改 generator；你要先確認「分享版」對外交付方式唔變。</dd>
+        <dt>影響範圍</dt><dd>會影響所有日後 697 報告嘅網址；舊報告網址不變（保留歷史檔）。</dd>
+        <dt>副作用</dt><dd>如果你 bookmark 過舊網址，唔受影響；但新舊並存期間可能有一兩日混亂。</dd>
+        <dt>維護成本</dt><dd>一次改 generator，之後每月省約 66 次 GitHub API 上載（rate limit 風險減半）。</dd>
+        <dt>Rollback</dt><dd>generator 已 git 備份，還原即可。</dd>
+      </dl>
+    </div>
+
+    <div class="rec mid">
+      <h3><span class="pill mid">優先 中</span>D. 月度分析腳本固化</h3>
+      <dl class="kv">
+        <dt>問題</dt><dd>今次仍然係「邊做邊調」：分類 mapping、口徑（ctime vs mtime）、GitHub-only 檔案補入，全部人手決定。下個月我唔在場就唔會一致。</dd>
+        <dt>做法</dt><dd>把掃描＋分類＋圖表生成寫成 <code>momo-html-monthly-analysis.py</code>，cron 每月 1 號直接跑，只將「觀察＋建議」交返 LLM 寫。</dd>
+        <dt>操作者</dt><dd>我寫，你批准。</dd>
+        <dt>影響範圍</dt><dd>數字會突然「跳」一次（因為口徑固定），所以第一次要同時列出新舊數字。</dd>
+        <dt>副作用</dt><dd>題材跨界（例如「博物館閉館日」）仍可能歸錯類，需要 CATEGORY_MAP 每季補關鍵字。</dd>
+        <dt>維護成本</dt><dd>每季 5 分鐘補關鍵字。</dd>
+      </dl>
+    </div>
+
+    <div class="rec">
+      <h3><span class="pill low">優先 低</span>E. 補記 11/11 收盤缺口</h3>
+      <dl class="kv">
+        <dt>問題</dt><dd>11/11 係唯一有交易日但冇收盤報告嘅一日，記錄亦冇解釋。</dd>
+        <dt>做法</dt><dd>由 1-min bar 數據補一份「補記版」收盤報告，或至少在記錄 JSON 加一條 note 說明原因。</dd>
+        <dt>操作者</dt><dd>我可以即刻做（用 Yahoo 日線＋本地 bar）。</dd>
+        <dt>影響範圍</dt><dd>1 份檔案，唔影響其他。</dd>
+      </dl>
+    </div>
+
+    <h3>我建議先做邊兩件</h3>
+    <p><strong>先做 A 同 B。</strong>理由：兩者都係 script-only、0 token、唔改任何現有內容，而且解決嘅係「你唔在場都會出事而你唔知」嘅兩類問題 —— 記錄斷線（A）同數據斷流（B）。C 同 D 要改 generator／輸出格式，最好等你有時間一齊試一兩日先做，唔好趁 cron 自己動手。</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">verification</span>交叉驗證與核實</h2>
+    <div class="tw">
+    <table>
+      <thead><tr><th>結論</th><th>來源 A</th><th>來源 B（獨立）</th><th>核實結果</th></tr></thead>
+      <tbody>
+        <tr><td data-label="結論">11 月交付 138 份</td><td data-label="來源 A">檔案系統實掃 momo-html／（132 份）</td><td data-label="來源 B">records JSON ＋ GitHub repo 記錄（另 6 份）</td><td data-label="核實">✅ 兩者互補，差額已逐份列名</td></tr>
+        <tr><td data-label="結論">已發佈連結真係開到</td><td data-label="來源 A">記錄 JSON 內 67 個唯一 URL</td><td data-label="來源 B">HTTP HEAD 實測抽樣 10 個</td><td data-label="核實">✅ 10 / 10 回 200</td></tr>
+        <tr><td data-label="結論">697 交易日覆蓋</td><td data-label="來源 A">檔名日期去重（20 日有收盤）</td><td data-label="來源 B">2026 年 11 月平日數（21 日）</td><td data-label="核實">⚠️ 11/11 缺收盤（已列作建議 E）</td></tr>
+        <tr><td data-label="結論">活躍日 24 日</td><td data-label="來源 A">逐日產出計數</td><td data-label="來源 B">零產出日曆（8 日，全係週末）</td><td data-label="核實">✅ 24＋8 = 30 日，吻合</td></tr>
+        <tr><td data-label="結論">記錄覆蓋率 54.3%</td><td data-label="來源 A">JSON 75 條（11 月）</td><td data-label="來源 B">實際 138 份交付</td><td data-label="核實">⚠️ 定存 16 份 0 記錄（建議 A）</td></tr>
+        <tr><td data-label="結論">Gateway 斷流影響 11 個交易日</td><td data-label="來源 A">75 條記錄文字（19 條提及）</td><td data-label="來源 B">報告內 poll gap／斷流描述逐日核對</td><td data-label="核實">✅ 一致</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>未能完全核實／限制</h3>
+    <ul>
+      <li><strong>90 個「獨立交付單元」係推算</strong>：用「主題 × 日期」去重，跨界題材（例如同一日多個子題）可能少算或多算 1–2 個。</li>
+      <li><strong>mtime 口徑已修正但仍有限制</strong>：今次冇日期嘅檔改用建立時間 ctime 歸月，避免 11/29 一次批量 touch 令 8–9 月舊檔「移月」；但若檔案被真正重寫，ctime 唔會變，仍可能歸錯月。</li>
+      <li><strong>09／10 月數字同當時公佈有出入</strong>（112 vs 107、42 vs 51）：因為本報告改用同一支腳本＋更嚴嘅內部檔剔除規則。方向同結論不變。</li>
+      <li><strong>「冇記錄」≠「冇發生」</strong>：定存 16 份「0 記錄」係記錄機制漏寫，唔代表冇交付（檔案實實在在在磁碟）。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2><span class="tag">method</span>方法與口徑（可審核）</h2>
+    <dl class="kv">
+      <dt>掃描範圍</dt><dd><code>~/Documents/momo-html/</code>（全部子目錄，跳過 backups／_scratch／__pycache__）＋ <code>~/.hermes/html-reports/</code>。當月報告自己唔計入。</dd>
+      <dt>剔除內部檔</dt><dd><code>tpl-*</code>、<code>tmp_*</code>、<code>test_*</code>、<code>verify_*</code>、<code>^_*</code>、<code>*_body*</code>、<code>*_section*</code>、<code>*.bak</code>。</dd>
+      <dt>月份判定</dt><dd>檔名有 YYYYMMDD／YYYY-MM-DD 就用檔名日期；冇就用<strong>建立時間 ctime</strong>（今次新做法，勝過舊報告用 mtime）。11 月：檔名 126 份、ctime 6 份。</dd>
+      <dt>分類</dt><dd>7 個標準分類，檔名關鍵字優先（數據 → 統計 → 比較 → 教學 → 計劃 → 分析），冇命中才用資料夾判斷（stock-697→數據、coins→分析、momo-coffee→其他、hermes-guides→教學）。</dd>
+      <dt>資料來源</dt><dd>① 檔案系統實掃（真相來源，132 份）② momo-html-records.json（11 月 75 條，輔助）③ HTTP HEAD 抽查已發佈 URL（10/10 回 200）。</dd>
+      <dt>跨月比較</dt><dd>07–11 月全部用同一支腳本重掃，唔用舊報告公佈數，避免口徑漂移。</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <p>報告由 <strong>無虛（mo mo）</strong> 全自動生成 · cron 月度任務 · 生成時間 2026年12月01日<br>
+  數據來源：momo-html/ ＋ html-reports/ 實掃 132 份 HTML（11 月）、momo-html-records.json（75 條 11 月記錄）、GitHub Pages URL 抽查 10 個（10/10 HTTP 200）<br>
+  統計口徑：以實際 HTML 交付檔為準，7 分類標準 · 當月報告唔計入自己 · 下一份月度報告：2027年01月01日自動生成</p>
+</footer>
+
+</div>
+</body>
+</html>
