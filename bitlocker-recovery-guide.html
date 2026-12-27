@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BitLocker 復原畫面 — 資料搶救與備份指南</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 32px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f0e8d8;
+    color: #1a1a16;
+    line-height: 2.0;
+    padding: 0 0 48px;
+  }
+  header {
+    background: #2a2a22;
+    color: #f0e8d8;
+    padding: 32px 20px 26px;
+    text-align: center;
+  }
+  header h1 {
+    font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  header .sub {
+    font-size: 0.7rem;
+    color: #d8d0c0;
+    margin-top: 8px;
+    line-height: 1.8;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 18px 0; }
+
+  h2 {
+    font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #2a2a22;
+    margin: 34px 0 12px;
+    padding: 0 0 8px 14px;
+    border-left: 10px solid #4a7a4a;
+    line-height: 1.5;
+  }
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #2a2a22;
+    margin: 22px 0 8px;
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px 1.15em; }
+  li { margin-bottom: 10px; }
+  strong { font-weight: 700; }
+
+  .box {
+    background: #f5efe0;
+    border: 1px solid #d8d0c0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 16px 0;
+  }
+  .box.alert {
+    border-left: 10px solid #c96442;
+    background: #f7e9e0;
+  }
+  .box.ok {
+    border-left: 10px solid #4a7a4a;
+    background: #eef1e2;
+  }
+  .box .label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #4a4840;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .keyid {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    word-break: break-all;
+    color: #2a2a22;
+  }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.72rem;
+    background: #e8dfcb;
+    border-radius: 6px;
+    padding: 1px 6px;
+    word-break: break-word;
+  }
+  pre {
+    background: #2a2a22;
+    color: #f0e8d8;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.66rem;
+    line-height: 1.7;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 10px 0 14px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow-x: hidden;
+  }
+  .card {
+    background: #f5efe0;
+    border: 1px solid #d8d0c0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin: 12px 0;
+  }
+  .card h3 { margin-top: 0; }
+  .card .meta {
+    font-size: 0.66rem;
+    color: #4a4840;
+    line-height: 1.8;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    background: #4a7a4a;
+    color: #f0e8d8;
+    border-radius: 20px;
+    padding: 2px 14px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .tag.warn { background: #c96442; }
+  .steps li { margin-bottom: 14px; }
+  .src { font-size: 0.62rem; color: #4a4840; overflow-wrap: anywhere; }
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid #d8d0c0;
+    text-align: center;
+    font-size: 0.62rem;
+    color: #4a4840;
+    line-height: 1.9;
+  }
+  @media (max-width: 600px) { html { font-size: 26px; } }
+
+  @media print {
+    html { font-size: 24px; }
+    body { background: #f0e8d8; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 0; }
+    .wrap { max-width: none; padding: 0; }
+    header { background: #2a2a22 !important; color: #f0e8d8 !important; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+    .box, pre, li { break-inside: avoid; page-break-inside: avoid; }
+    .card { break-inside: auto; page-break-inside: auto; }
+    .card h3, .card .meta { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BitLocker 復原畫面<br>資料搶救與備份指南</h1>
+  <div class="sub">遇到「Enter the recovery key to get going again」的電腦使用者<br>一步一步：找鑰匙 → 開機 → 備份 → 防止再發生</div>
+</header>
+
+<div class="wrap">
+
+  <div class="box">
+    <span class="label">你的畫面顯示（用以配對）</span>
+    <p style="margin-bottom:6px;"><strong>磁碟標籤：</strong>PATELISA Windows-SSD 2/11/2022</p>
+    <p style="margin-bottom:14px;"><strong>Recovery Key ID：</strong><br><span class="keyid">8FA42810-1DB0-4301-973F-D6B45565CA0A</span></p>
+    <p style="margin-bottom:0;">配對時只需看 <strong>頭 8 位</strong>：<code>8FA42810</code>。你需要的是一組 <strong>48 位數字</strong>的 recovery key（6 組 × 8 位）。</p>
+  </div>
+
+  <div class="box ok">
+    <span class="label">先放心</span>
+    <p style="margin-bottom:0;">這不是硬碟損壞。你的檔案仍然完整，只是 BitLocker 不肯自動解鎖，要求你輸入 recovery key（復原金鑰）。<strong>切勿在此刻重設電腦</strong>——重設會清除所有資料。</p>
+  </div>
+
+  <h2>第一章　為什麼會出現這個畫面</h2>
+  <p>BitLocker 把系統磁碟加密，並把解鎖用的金鑰封存在主機板上的 TPM 晶片。只有在「開機環境與安裝時完全相同」的情況下，TPM 才會自動放出金鑰。</p>
+  <p>以下任何一項改動，都可能令畫面彈出：</p>
+  <ul>
+    <li>更新 BIOS／UEFI（最常見）</li>
+    <li>開啟或關閉 Secure Boot</li>
+    <li>改變開機順序、或插入新的開機裝置</li>
+    <li>清除 TPM，或切換 TPM 模式（Intel PTT ↔ AMD fTPM）</li>
+    <li>更換底板、SSD 或記憶體</li>
+    <li>在登入畫面連續打錯 PIN／密碼太多次</li>
+  </ul>
+  <p>微軟官方立場：<strong>沒有 recovery key 就無法解密</strong>；Microsoft 支援部門不能替用戶取回、提供或重建金鑰。</p>
+
+  <h2>第二章　第一步：找回 48 位 Recovery Key</h2>
+  <p>按下列次序逐個找，找到相符 Key ID 的那一條即可：</p>
+  <ol class="steps">
+    <li><strong>個人 Microsoft 帳戶（機會最大）</strong><br>
+      用另一部電腦或手機開 <code>https://aka.ms/myrecoverykey</code>，登入<strong>當初設定這部電腦時用的</strong> Microsoft 帳戶，在列表找出 Key ID 為 <code>8FA42810</code> 的一條。<br>
+      若這部電腦曾用過多個帳戶（家人、自己舊帳戶），逐一登入查看；若是電腦店或朋友代為安裝，需向該人查詢其帳戶。
+    </li>
+    <li><strong>公司／學校帳戶</strong><br>
+      開 <code>https://aka.ms/aadrecoverykey</code> → 登入 → Devices → 揀選該裝置 → View BitLocker Keys；或直接聯絡 IT 部門（通常同時存於 Entra ID／Intune）。
+    </li>
+    <li><strong>紙本或檔案</strong><br>
+      啟動 BitLocker 時的列印本；USB 手指內的 <code>.txt</code> 檔；曾儲存到另一部電腦、雲端或相簿的截圖。
+    </li>
+    <li><strong>公司／機構電腦</strong><br>
+      由 IT 管理員提供（AD／Entra ID 的 BitLocker 金鑰備份）。
+    </li>
+  </ol>
+  <div class="box alert">
+    <span class="label">注意</span>
+    <p style="margin-bottom:0;">不要在藍色畫面反覆亂試金鑰。連續輸入太多次錯誤會觸發鎖定（lockout），要等冷卻時間。金鑰是 6 組共 48 位數字，請慢慢、準確地輸入。</p>
+  </div>
+
+  <h2>第三章　如果最近改過 BIOS／硬件：先還原，有機會不用 key</h2>
+  <p>若對方記得曾經改過設定，先把以下各項還原到<strong>原本</strong>狀態，然後重開再試：</p>
+  <ul>
+    <li>Secure Boot：<strong>開啟</strong>（Windows 11 機器一般應為開啟）</li>
+    <li>TPM／Intel PTT／AMD fTPM：<strong>開啟</strong></li>
+    <li>開機模式：<strong>UEFI</strong>（不要 Legacy／CSM）</li>
+    <li>SATA 模式：與原本一致（AHCI 或 RAID，不要隨意改）</li>
+    <li>開機順序：還原原本次序</li>
+  </ul>
+  <p>若最近加裝過記憶體、SSD、外接 dock，先拆除再試。若是做過 BIOS 更新，因為量度值已改變，一般仍需輸入金鑰。</p>
+
+  <h2>第四章　拿到 key 之後：先備份，再處理其他</h2>
+  <ol class="steps">
+    <li>在 BitLocker 畫面輸入 48 位金鑰 → Continue → 進入 Windows。</li>
+    <li>以<strong>系統管理員身分</strong>開啟命令提示字元（CMD）或 PowerShell，先確認狀態並記錄金鑰：
+<pre>manage-bde -status
+manage-bde -protectors -get C:</pre>
+      「Numerical Password」一行就是 48 位 recovery key，請抄低或列印。
+    </li>
+    <li>去 <code>https://aka.ms/myrecoverykey</code> 確認這條金鑰已備份在帳戶中（不要只靠機內記憶）。</li>
+    <li><strong>用 robocopy 把資料夾抄到外置硬碟</strong>（保留時間戳、可續傳、有紀錄）：
+<pre>robocopy "C:\Users\使用者名稱" "E:\Backup\使用者名稱" /E /XJ /R:1 /W:1 /MT:16 /LOG:"E:\backup.log"</pre>
+      <em>E:</em> 請改為外置硬碟的代號。不建議只靠檔案總管拖放（中途出錯難察覺、無紀錄）。
+    </li>
+    <li>要備份的範圍：Desktop、Documents、Pictures、Videos、Downloads，以及 AppData（Chrome 書籤、LINE／WeChat 資料）、Outlook 的 <code>.pst</code> 檔。</li>
+    <li>完成後打開 log 檢查有無 ERROR，並抽出幾個檔案確認可以開啟。<strong>備份完成之前，不要進行 BIOS 更新或硬件改動。</strong></li>
+  </ol>
+
+  <h2>第五章　拿不到 key 的現實情況</h2>
+  <p>BitLocker 使用 AES 全碟加密，<strong>沒有金鑰就沒有任何方法可以繞過</strong>；資料復原公司同樣無法解密，這是設計上的保證。</p>
+  <ul>
+    <li>不要馬上重設電腦——先用數天時間尋找金鑰：舊 Microsoft 帳戶、舊手機備份、舊電郵、相簿、家人帳戶、安裝者帳戶。</li>
+    <li>畫面左下的 <strong>Skip this drive</strong> 只可跳到另一個可開機磁碟，不能解密 C:。</li>
+    <li>若硬碟本身損壞（而不是被鎖），而你有金鑰，資料復原公司可以協助複製。</li>
+    <li>最後手段：重設或重裝 Windows，資料不會保留。</li>
+  </ul>
+
+  <h2>第六章　開不了機，但要用 key 取出資料</h2>
+
+  <div class="card">
+    <h3>方法 A：Windows 安裝 USB → WinRE 命令提示字元</h3>
+    <ol class="steps">
+      <li>用另一部電腦製作 Windows 11 安裝 USB，插入被鎖的電腦並從 USB 開機。</li>
+      <li>選「修復電腦」→「疑難排解」→「進階選項」→「命令提示字元」。</li>
+      <li>輸入 <code>diskpart</code> 然後 <code>list volume</code>，確認系統磁碟在 WinRE 內的代號（可能變成 D:）。</li>
+      <li>解鎖：
+<pre>manage-bde -unlock D: -RecoveryPassword XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX</pre>
+        （若是 <code>.bek</code> 檔案：<code>manage-bde -unlock D: -RecoveryKey F:\recovery.bek</code>）</li>
+      <li><code>manage-bde -status</code> 顯示 Unlocked 後，用 robocopy 複製到外置硬碟。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>方法 B：拆下 SSD，用 USB 外接盒接上另一部 Windows</h3>
+    <p style="margin-bottom:0;">Windows 會彈出 BitLocker 解鎖視窗，輸入 recovery key 後即可讀取，然後複製檔案。</p>
+  </div>
+
+  <div class="card">
+    <h3>方法 C：Ubuntu Live USB + dislocker</h3>
+    <p style="margin-bottom:0;">技術性較高，供懂 Linux 的人使用，同樣必須有 recovery key。</p>
+  </div>
+
+  <h2>第七章　日後的資料夾備份（3-2-1 原則）</h2>
+  <p>3-2-1 原則：<strong>3 份</strong>資料、<strong>2 種</strong>媒體、<strong>1 份</strong>放在異地。三件必做的事：① 備份後要試還原；② BitLocker key 另存（Microsoft 帳戶 + 紙本 + USB）；③ 若不需要 BitLocker，可用 <code>manage-bde -off C:</code> 解密（需時）。</p>
+
+  <div class="card">
+    <h3><span class="tag">推薦</span>外置硬碟 + robocopy 排程</h3>
+    <div class="meta">成本：1TB 約 HK$3xx　｜　適合：大量相片、影片<br>
+    注意：要定期執行並檢查 log。把指令寫成 .bat，用「工作排程器」每日執行一次。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">免費</span>Windows 檔案歷程記錄</h3>
+    <div class="meta">成本：免費（需外置硬碟）　｜　適合：自動每小時備份文件、桌面、圖片<br>
+    注意：不包含全部 AppData 及大型程式。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">免費</span>OneDrive 資料夾備份（Known Folder Move）</h3>
+    <div class="meta">成本：免費 5GB　｜　適合：少量重要文件<br>
+    注意：超出容量需付費。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">免費</span>Google Drive</h3>
+    <div class="meta">成本：免費 15GB　｜　適合：少量文件、相片<br>
+    注意：同樣有容量上限。</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag">進階</span>完整影像備份（Clonezilla／AOMEI 免費版）</h3>
+    <div class="meta">成本：免費　｜　適合：想把 Windows 連程式一併還原<br>
+    注意：需要另一隻同容量硬碟，還原時間較長。</div>
+  </div>
+
+  <h2>參考來源（Microsoft 官方）</h2>
+  <p class="src">Find your BitLocker recovery key — support.microsoft.com/en-gb/windows/security/encryption/find-your-bitlocker-recovery-key<br><br>
+  manage-bde unlock — learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde-unlock<br><br>
+  個人帳戶金鑰：aka.ms/myrecoverykey　｜　公司／學校帳戶金鑰：aka.ms/aadrecoverykey</p>
+
+  <footer>
+    由 無虛 (mo mo) 生成 — 分享版本<br>
+    2026年12月27日 ｜ 內容依據 Microsoft 官方文件整理，僅供參考
+  </footer>
+
+</div>
+</body>
+</html>
